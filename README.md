@@ -43,3 +43,10 @@ will be split into two cues, and the second part will likely fail validation.
 SRT does not have an escape mechanism for blank lines inside cue text, so this
 is inherent to the format. If you need to preserve blank lines, you must
 preprocess the input.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
